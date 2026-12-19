@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Currículo por R$ 2</title>
+<style>
+:root{--ink:#172033;--muted:#64748b;--line:#e2e8f0;--accent:#166534;--bg:#f1f5f9}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}header{background:#10251b;color:white;padding:22px max(20px,calc((100% - 1100px)/2))}header h1{margin:0;font-size:25px}header p{margin:4px 0 0;color:#cbd5e1}.wrap{max-width:1100px;margin:24px auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 5px 18px #0f172a0a}.panel h2{font-size:18px;margin:0 0 14px}.field{margin:0 0 12px}.field label{display:block;font-weight:650;font-size:13px;margin-bottom:5px}.field input,.field textarea{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:10px;font:inherit;background:white}.field textarea{min-height:76px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}button,select{border:0;border-radius:8px;padding:10px 14px;font:inherit;font-weight:650;cursor:pointer}button.primary{background:var(--accent);color:white}button.secondary{background:#e2e8f0;color:#172033}select{border:1px solid var(--line);background:white}.hint{color:var(--muted);font-size:12px}.resume{min-height:700px;border:1px solid var(--line);padding:30px;background:white;box-shadow:0 5px 18px #0f172a0a}.resume h1{font-size:27px;line-height:1.15;margin:0 0 5px}.resume .contact{color:var(--muted);font-size:12px;margin-bottom:20px}.resume h3{font-size:13px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--line);padding-bottom:5px;margin:20px 0 8px;color:var(--accent)}.resume p{white-space:pre-wrap;margin:5px 0}.resume .role{font-weight:700}.resume ul{margin:5px 0;padding-left:18px}.resume.classic{font-family:Georgia,serif}.resume.classic h1{text-align:center}.resume.classic .contact{text-align:center}.resume.minimal{border:0;box-shadow:none}.resume.minimal h3{border:0;color:#334155;letter-spacing:2px}.empty{color:#94a3b8;font-style:italic}@media(max-width:800px){.wrap{grid-template-columns:1fr}.resume{min-height:500px}.two{grid-template-columns:1fr}}@media print{body{background:white}.no-print,header,.wrap>.panel:first-child{display:none!important}.wrap{display:block;margin:0;padding:0;max-width:none}.panel{border:0;box-shadow:none;padding:0}.resume{border:0;box-shadow:none;min-height:0;padding:12mm}.resume h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<header><h1>Currículo por R$ 2</h1><p>Monte seu currículo profissional gratuitamente e salve em PDF.</p></header>
+<main class="wrap">
+<section class="panel">
+<h2>1. Preencha seus dados</h2>
+<div class="field"><label for="name">Nome completo</label><input id="name" placeholder="Seu nome"></div>
+<div class="two"><div class="field"><label for="phone">Telefone / WhatsApp</label><input id="phone" placeholder="(00) 00000-0000"></div><div class="field"><label for="email">E-mail</label><input id="email" type="email" placeholder="voce@email.com"></div></div>
+<div class="field"><label for="city">Cidade / Estado</label><input id="city" placeholder="Cidade - UF"></div>
+<div class="field"><label for="job">Cargo ou área desejada</label><input id="job" placeholder="Ex.: Auxiliar administrativo"></div>
+<div class="field"><label for="summary">Resumo profissional</label><textarea id="summary" placeholder="Fale brevemente sobre sua experiência e seus objetivos."></textarea></div>
+<div class="field"><label for="experience">Experiência profissional</label><textarea id="experience" placeholder="Empresa, cargo, período e principais atividades. Uma experiência por parágrafo."></textarea></div>
+<div class="field"><label for="education">Formação escolar / acadêmica</label><textarea id="education" placeholder="Curso, instituição e ano de conclusão."></textarea></div>
+<div class="field"><label for="skills">Habilidades e competências</label><textarea id="skills" placeholder="Ex.: Atendimento ao cliente, comunicação, organização."></textarea></div>
+<div class="field"><label for="courses">Cursos complementares</label><textarea id="courses" placeholder="Cursos, instituições e carga horária (se houver)."></textarea></div>
+<div class="actions no-print"><button class="primary" id="print">Baixar currículo em PDF</button><button class="secondary" id="clear">Limpar formulário</button></div>
+<p class="hint">Dica: depois de clicar em “Baixar currículo em PDF”, escolha “Salvar como PDF” na tela de impressão.</p>
+</section>
+<section>
+<div class="panel no-print" style="margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><strong>2. Escolha o modelo</strong><select id="template" aria-label="Modelo do currículo"><option value="modern">Moderno</option><option value="classic">Clássico</option><option value="minimal">Minimalista</option></select></div>
+<article class="resume" id="preview">
+<h1 id="p-name">Seu nome completo</h1><div class="contact" id="p-contact">Telefone • E-mail • Cidade</div><p class="role" id="p-job">Cargo desejado</p>
+<div id="sections"></div>
+</article>
+</section>
+</main>
+<script>
+const fields=['name','phone','email','city','job','summary','experience','education','skills','courses'];
+const $=id=>document.getElementById(id);
+function section(title,value,list=false){if(!value.trim())return '';const content=list?'<ul>'+value.split(/\n|,/).map(x=>x.trim()).filter(Boolean).map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul>':'<p>'+escapeHtml(value)+'</p>';return '<h3>'+title+'</h3>'+content}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function update(){ $('p-name').textContent=$('name').value||'Seu nome completo';$('p-contact').textContent=[$('phone').value,$('email').value,$('city').value].filter(Boolean).join(' • ')||'Telefone • E-mail • Cidade';$('p-job').textContent=$('job').value||'Cargo desejado';$('sections').innerHTML=section('Resumo profissional',$('summary').value)+section('Experiência profissional',$('experience').value)+section('Formação',$('education').value)+section('Habilidades', $('skills').value,true)+section('Cursos complementares',$('courses').value)}
+fields.forEach(id=>$(id).addEventListener('input',update));
+$('template').addEventListener('change',()=>{$('preview').className='resume '+$('template').value});
+$('print').addEventListener('click',()=>window.print());
+$('clear').addEventListener('click',()=>{if(confirm('Deseja apagar todos os dados preenchidos?')){fields.forEach(id=>$(id).value='');update()}});
+update();
+</script>
+</body></html>
